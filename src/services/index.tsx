@@ -1,13 +1,9 @@
 export const sendEmail = async (email: string, message: string) => {
   try {
-    const res = await fetch("/.netlify/functions/sendEmail", {
+    const res = await fetch("/api/sendEmail", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        to: "marcosbruur@gmail.com",
-        subject: `Mensaje de ${email}`,
-        html: `<p>${message}</p>`,
-      }),
+      body: JSON.stringify({ email, message }),
     });
 
     const data = await res.json();
